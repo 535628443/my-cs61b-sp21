@@ -19,21 +19,42 @@
     <build>
         <sourceDirectory>${project.basedir}</sourceDirectory>
         <testSourceDirectory>${project.basedir}</testSourceDirectory>
+        <!-- Our source root is the project root itself, so the default
+             src/main/resources would sit *inside* a source folder and make
+             jdtls/m2e reject the whole project ("Cannot nest ..."). Point
+             resources at the (non-nested) project root instead. -->
+        <resources>
+            <resource>
+                <directory>${project.basedir}</directory>
+                <excludes>
+                    <exclude>**/*.java</exclude>
+                    <exclude>target/**</exclude>
+                    <exclude>out/**</exclude>
+                    <exclude>.idea/**</exclude>
+                    <exclude>*.iml</exclude>
+                </excludes>
+            </resource>
+        </resources>
+        <testResources>
+            <testResource>
+                <directory>${project.basedir}</directory>
+                <excludes>
+                    <exclude>**/*.java</exclude>
+                    <exclude>target/**</exclude>
+                    <exclude>out/**</exclude>
+                    <exclude>.idea/**</exclude>
+                    <exclude>*.iml</exclude>
+                </excludes>
+            </testResource>
+        </testResources>
         <plugins>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.1</version>
-                <configuration>
-                    <source>1.14</source>
-                    <target>1.14</target>
-                </configuration>
-            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.8.1</version>
                 <configuration>
+                    <source>14</source>
+                    <target>14</target>
                     <compilerArgs>
                         <arg>-J-XX:+ShowCodeDetailsInExceptionMessages</arg>
                     </compilerArgs>
